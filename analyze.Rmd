@@ -1,0 +1,54 @@
+---
+title: "analyze"
+output: html_document
+date: "2025-08-17"
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+```{r cars}
+summary(cars)
+```
+
+## Including Plots
+
+You can also embed plots, for example:
+```{r}
+library(tidyverse)
+library(readxl)
+library(ggplot2)
+final_data <-readRDS('C:/Users/kanta/OneDrive - 学校法人　関西学院/ra-assignment/data/cleaned/final_data.rds')
+glimpse(final_data)
+#可視化(図1)
+final_data %>% 
+  ggplot()+geom_col(aes(x = 年度,y =不登校生徒数),fill = 'darkgray')+
+  scale_x_continuous(breaks = 2013:2022)+
+  scale_y_continuous(labels = function(x) x/10000)+
+  labs(title = '不登校生徒数の推移',x = '年度',y = '不登校生徒数(万人)')+
+  theme(plot.title = element_text(hjust = 0.5))
+  ``` 
+#可視化(図2)
+final_data %>% 
+    group_by(年度) %>%
+    summarise(平均不登校率 = mean(不登校率) * 100, .groups = 'drop') %>% 
+    ggplot()+geom_line(aes(x = 年度,y = 平均不登校率))+
+    geom_point(aes(x = 年度,y = 平均不登校率))+
+    geom_text(aes(x = 年度,y = 平均不登校率,label =　sprintf("%.1f",平均不登校率)))+
+    scale_x_continuous(breaks = 2013:2022)+
+    labs(title = "不登校生徒割合の推移",x = "年度",y  = "不登校割合(%)")+
+    theme(plot.title = element_text(hjust = 0.5))
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
+
+
